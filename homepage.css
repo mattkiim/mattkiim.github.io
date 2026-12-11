@@ -1,0 +1,54 @@
+/* Classic academic layout, scoped to the homepage. */
+.classic-home {
+  --paper: #fff;
+  --ink: #000;
+  --muted: #000;
+  --accent: #1772d0;
+  --highlight: #ffffd0;
+  font-family: Lato, Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.classic-home a:hover { color: #f09228; text-decoration: none; }
+.classic-home .home-page { max-width: 760px; padding: 0 20px; }
+.home-page .intro { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 30px; padding: 32px 0 30px; }
+.home-page h1, .home-page h2 { font-family: inherit; letter-spacing: normal; font-weight: 400; }
+.home-page h1 { text-align: center; font-size: 32px; line-height: 1.2; margin: 0 0 18px; }
+.home-page h2 { font-size: 22px; line-height: 1.3; }
+.home-page .affiliation { text-align: center; margin-bottom: 16px; }
+.home-page p { margin-bottom: 14px; }
+.home-page .portrait img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.home-page .availability { display: block; padding: 0; margin: 0 0 14px; background: none; color: #000; font-size: 14px; font-weight: 600; }
+.home-page .availability > span { display: none; }
+.home-page .contact-links { justify-content: center; gap: 8px; font-size: 14px; font-weight: 400; }
+.home-page .contact-links span { margin: 0; font-size: inherit; }
+.home-page .research { border: 0; padding-top: 8px; }
+.home-page .section-note { font-size: 12px; padding: 0; }
+.home-page .research-intro { max-width: none; margin: 14px 0 18px; }
+.home-page .publication { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; border: 0; }
+.home-page .publication-image { width: 160px; border-radius: 0; }
+.home-page .publication-highlighted { box-shadow: -10px 0 var(--highlight), 10px 0 var(--highlight); }
+.home-page .paper-highlight { border-radius: 0; padding: 1px 3px; }
+.home-page h3 { font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: normal; margin: 0 0 4px; }
+.home-page h3 a { color: var(--accent); }
+.home-page h3 a:hover { color: #f09228; }
+.home-page .authors { font-size: 14px; line-height: 1.4; margin: 0 0 3px; }
+.home-page .venue { font-size: 14px; font-weight: 400; font-style: italic; text-transform: none; letter-spacing: normal; color: #000; margin: 0 0 8px; }
+.home-page .description { font-size: 14px; line-height: 1.45; margin: 0 0 8px; }
+.home-page .publication-links { gap: 8px; font-size: 14px; font-weight: 400; }
+.home-page .publication-links a + a::before { content: "/"; color: #000; margin-right: 8px; }
+.home-page .publication-links span { display: none; }
+.home-page footer { border: 0; margin-top: 24px; padding: 20px 0; font-size: 12px; }
+.home-page footer p { margin: 0; }
+@media (max-width: 600px) {
+  .classic-home .home-page { padding: 0 20px; }
+  .home-page .intro { display: flex; align-items: center; gap: 22px; padding: 28px 0; }
+  .home-page .portrait { width: 160px; }
+  .home-page .intro-copy { width: 100%; }
+  .home-page .publication { grid-template-columns: 120px minmax(0, 1fr); gap: 18px; }
+  .home-page .publication-image { width: 120px; }
+}
+@media (max-width: 440px) {
+  .home-page .publication { grid-template-columns: 1fr; gap: 14px; }
+  .home-page .publication-image { width: 160px; }
+}
