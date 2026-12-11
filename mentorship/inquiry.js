@@ -12,7 +12,7 @@ inquiryForm.addEventListener('submit', (event) => {
     `YOUR DETAILS\nName: ${value('contactName')}\nEmail: ${value('email')}\nRole: ${value('role')}`,
     `STUDENT DETAILS\nName: ${value('studentName')}\nGrade: ${value('grade')}`,
     `PROGRAMMING EXPERIENCE\n${value('experience')}`,
-    `RESEARCH INTERESTS\n${value('interests')}`,
+    `RESEARCH INTERESTS\n${value('interests') || 'Not provided'}`,
     `GOALS, AVAILABILITY, OR QUESTIONS\n${value('questions') || 'Not provided'}`,
   ].join('\n\n');
 
