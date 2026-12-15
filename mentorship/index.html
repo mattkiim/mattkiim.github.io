@@ -5,60 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Matthew Kim" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Research Mentorship · Matthew Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../stylesheet.css" />
+  <link rel="stylesheet" href="../homepage.css" />
   <style>
-    .mentorship-page { max-width: 860px; }
-    .mentorship-header { padding: 64px 0 32px; }
-    .mentorship-header h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.14; letter-spacing: -1.5px; margin-bottom: 22px; }
-    .mentorship-header .contact-links { margin: 22px 0; }
-    .mentorship-section { padding: 28px 0; border-top: 1px solid var(--line); }
-    .mentorship-section h2 { font-size: 30px; margin-bottom: 18px; }
-    .mentorship-section ul { padding-left: 22px; margin: 0 0 18px; }
-    .mentorship-section li { padding-left: 4px; margin-bottom: 9px; }
-    .mentorship-section > :last-child { margin-bottom: 0; }
-    .consultation { margin-top: 12px; padding: 28px; background: #e9eee4; border: 1px solid var(--line); border-radius: 5px; }
-    .consultation-link { display: inline-block; margin-top: 6px; padding: 10px 18px; background: var(--accent); color: white; border-radius: 4px; font-weight: 600; }
+    .mentorship-header { padding-top: 32px; }
+    .mentorship-header h1 { text-wrap: balance; }
+    .mentorship-header .contact-links { margin-bottom: 20px; }
+    .mentorship-section { margin-top: 26px; }
+    .mentorship-section h2 { margin-bottom: 12px; }
+    .mentorship-section ul { padding-left: 20px; margin: 0 0 14px; }
+    .mentorship-section li + li { margin-top: 5px; }
+    .consultation-link { padding: 10px 16px; background: #1265b5; color: white; border-radius: 3px; }
+    .consultation-link:hover { background: #104f8b; }
     .inquiry-form { margin-top: 24px; }
-    .inquiry-form fieldset { border: 0; border-top: 1px solid var(--line); padding: 20px 0 8px; margin: 0 0 18px; min-width: 0; }
-    .inquiry-form legend { font-weight: 650; padding-right: 12px; }
+    .inquiry-form fieldset { border: 0; border-top: 1px solid #ddd; padding: 14px 0 0; margin: 0 0 8px; min-width: 0; }
+    .inquiry-form legend { font-weight: 700; padding-right: 12px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .form-field { margin-bottom: 18px; }
-    .form-field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-    .form-field input, .form-field select, .form-field textarea { display: block; width: 100%; padding: 10px 12px; border: 1px solid #a4afa4; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+    .form-field label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+    .form-field input, .form-field select, .form-field textarea { display: block; width: 100%; padding: 10px 12px; border: 1px solid #909090; border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
     .form-field select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23252e2b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; }
     @media (forced-colors: active) { .form-field select { appearance: auto; -webkit-appearance: auto; background-image: none; } }
-    .form-field textarea { resize: vertical; min-height: 110px; }
+    .form-field textarea { resize: vertical; min-height: 88px; }
     .form-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .form-note { color: var(--muted); font-size: 13px; }
-    button.consultation-link { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    .form-note { color: #555; font-size: 13px; }
+    button.consultation-link { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
     button.consultation-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     #inquiry-status { margin-top: 14px; }
     @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; gap: 0; } }
-    @media (max-width: 600px) { .mentorship-header { padding-top: 36px; } .consultation { padding: 22px; } }
+    @media (max-width: 600px) { .form-field :is(input, select, textarea) { font-size: 16px; } }
   </style>
 </head>
-<body>
+<body class="classic-home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page mentorship-page">
-    <header class="site-header">
-      <nav aria-label="Main navigation">
-        <a href="../">Matthew Kim</a>
-        <a href="mailto:mak009@ucsd.edu">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+  <div class="page home-page mentorship-page">
     <main id="main">
       <section class="mentorship-header" aria-labelledby="mentorship-title">
-        <p class="eyebrow">Independent research · Grades 9–12</p>
         <h1 id="mentorship-title">1:1 AI, Computer Science &amp; Robotics Research Mentorship for High School Students</h1>
+        <nav class="contact-links" aria-label="Mentor and inquiry links">
+          <a href="../">Matthew Kim</a><span aria-hidden="true">/</span>
+          <a href="https://scholar.google.com/citations?user=RYqSwQUAAAAJ&amp;hl=en">Google Scholar</a><span aria-hidden="true">/</span>
+          <a href="#consultation-title">Reach out</a>
+        </nav>
         <p>Hi! I'm Matthew, a robotics researcher and recent UC San Diego Computer Science graduate. My research primarily focuses on robot safety, machine learning, and dexterous manipulation.</p>
-        <div class="contact-links" aria-label="Academic profiles">
-          <a href="https://mattkiim.github.io/">Personal website <span aria-hidden="true">↗</span></a>
-          <a href="https://scholar.google.com/citations?user=RYqSwQUAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="availability"><span aria-hidden="true"></span>Opening 2–3 mentorship spots</p>
-        <p>I'm opening 2–3 spots for high school students interested in conducting <strong>original, independent research</strong> at the intersection of artificial intelligence and robotics.</p>
+        <p>I'm opening <strong>2–3 spots</strong> for high school students interested in conducting <strong>original, independent research</strong> at the intersection of artificial intelligence and robotics.</p>
         <p>Unlike traditional coding classes or programs with predetermined projects, I will guide students through the entire process of developing and investigating an original research question. While students will take ownership of their work, I'll be actively involved to ensure that the project is meaningful and technically feasible.</p>
       </section>
       <section class="mentorship-section" aria-labelledby="learning-title">
