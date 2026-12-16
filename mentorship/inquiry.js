@@ -2,38 +2,36 @@ const inquiryForm = document.getElementById('inquiry-form');
 
 const timeOptions = document.getElementById('time-options');
 const addTime = document.getElementById('add-time');
-const zone = 'America/Los_Angeles';
+const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+if (localZone) document.getElementById('local-zone').textContent = localZone.replace(/_/g, ' ') + ' time';
 const pacificClock = new Intl.DateTimeFormat('en-US', {
-  timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric',
+  year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
 });
+const pad = number => String(number).padStart(2, '0');
 
-function pacificTime(date) {
-  const parts = Object.fromEntries(pacificClock.formatToParts(date).map(p => [p.type, p.value]));
-  return parts.year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute;
+function localDate(date) {
+  return [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
 }
 
 function consultationStart(date, time) {
-  // Round-trip both Pacific offsets to skip nonexistent times during spring forward.
-  const local = date + 'T' + time;
-  for (const offset of ['-07:00', '-08:00']) {
-    const candidate = new Date(local + offset);
-    if (candidate > new Date() && pacificTime(candidate) === local) return candidate;
-  }
+  // An ISO date-time without an offset uses the visitor's local time zone.
+  const start = new Date(date + 'T' + time);
+  // Reject clock changes that silently shift a nonexistent local time.
+  if (start > new Date() && localDate(start) === date &&
+      pad(start.getHours()) + ':' + pad(start.getMinutes()) === time) return start;
 }
-
-const pad = number => String(number).padStart(2, '0');
 
 function addOption() {
   const row = document.createElement('div');
   row.className = 'time-option';
   row.innerHTML = `
     <div class="form-field"><label>Date<input type="date" /></label></div>
-    <div class="form-field"><label>Start time (PT)<select><option value="">Select a time</option></select></label></div>
+    <div class="form-field"><label>Local start time<select><option value="">Select a time</option></select></label></div>
     <button type="button">Remove</button>`;
   const date = row.querySelector('input');
   const time = row.querySelector('select');
-  date.min = pacificTime(new Date()).slice(0, 10);
+  date.min = localDate(new Date());
   for (let hour = 0; hour < 24; hour++) {
     for (const minutes of ['00', '30']) {
       time.add(new Option(`${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'}`, `${pad(hour)}:${minutes}`));
@@ -70,7 +68,7 @@ function preferredTimes() {
     else if (!start) {
       time.setCustomValidity('Choose a valid future time.');
     } else {
-      const label = start.toLocaleString('en-US', { timeZone: zone, dateStyle: 'full', timeStyle: 'long' });
+      const label = pacificClock.format(start);
       if (times.has(label)) time.setCustomValidity('Choose a different time or remove this duplicate.');
       times.add(label);
     }
@@ -93,7 +91,7 @@ inquiryForm.addEventListener('submit', (event) => {
     `PROGRAMMING EXPERIENCE\n${value('experience')}`,
     `RESEARCH INTERESTS\n${value('interests') || 'Not provided'}`,
     `GOALS OR QUESTIONS\n${value('questions') || 'Not provided'}`,
-    `PREFERRED CONSULTATION TIMES (unconfirmed)\n${availability}`,
+    `PREFERRED CONSULTATION TIMES (Pacific Time, unconfirmed)\n${availability}`,
   ].join('\n\n');
 
   window.location.href = `mailto:mak009@ucsd.edu?subject=${encodeURIComponent('Research mentorship inquiry')}&body=${encodeURIComponent(body)}`;
