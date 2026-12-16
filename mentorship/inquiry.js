@@ -2,8 +2,8 @@ const inquiryForm = document.getElementById('inquiry-form');
 
 const timeOptions = document.getElementById('time-options');
 const addTime = document.getElementById('add-time');
-const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-document.getElementById('time-zone').textContent = zone.replaceAll('_', ' ');
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+if (zone) document.getElementById('time-zone').textContent = zone.replace(/_/g, ' ');
 const pad = number => String(number).padStart(2, '0');
 
 function addOption() {
@@ -53,12 +53,12 @@ function preferredTimes() {
     else if (start <= new Date() || start.getHours() !== Number(time.value.slice(0, 2))) {
       time.setCustomValidity('Choose a valid future time.');
     } else {
-      const label = start.toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
+      const label = start.toLocaleString('en-US', { dateStyle: 'full', timeStyle: zone ? 'short' : 'long' });
       if (times.has(label)) time.setCustomValidity('Choose a different time or remove this duplicate.');
       times.add(label);
     }
   }
-  return times.size ? [...times].join('\n') + ' (' + zone + ')' : 'Flexible / arrange by email';
+  return times.size ? [...times].join('\n') + (zone ? ' (' + zone + ')' : '') : 'Flexible / arrange by email';
 }
 
 inquiryForm.addEventListener('submit', (event) => {
