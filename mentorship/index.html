@@ -36,6 +36,15 @@
     .form-note { color: #555; font-size: 13px; }
     button.consultation-link { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
     button.consultation-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .time-option { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+    .time-option .form-field { min-width: 0; margin: 0; }
+    .time-option input, .time-option select { min-width: 0; height: 42px; }
+    #availability button { background: none; border: 0; color: var(--accent); font: inherit; padding: 8px 0; cursor: pointer; }
+    #availability button:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      .time-option { grid-template-columns: 1fr auto; gap: 8px; }
+      .time-option .form-field:first-child { grid-column: 1 / -1; }
+    }
     #inquiry-status { margin-top: 14px; }
     @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; gap: 0; } }
     @media (max-width: 600px) { .form-field :is(input, select, textarea) { font-size: 16px; } }
@@ -122,7 +131,13 @@
           <fieldset>
             <legend>3. Interests and goals</legend>
             <div class="form-field"><label for="interests">Research interests (optional)</label><textarea id="interests" name="interests" maxlength="1500" placeholder="What interests you about AI, computer science, robotics, or engineering?"></textarea></div>
-            <div class="form-field"><label for="questions">Goals, availability, or questions (optional)</label><textarea id="questions" name="questions" maxlength="1500" placeholder="Share any competitions you're interested in, your time zone and availability, or questions about the mentorship."></textarea></div>
+            <div class="form-field"><label for="questions">Goals or questions (optional)</label><textarea id="questions" name="questions" maxlength="1500" placeholder="Share any competitions you're interested in or questions about the mentorship."></textarea></div>
+          </fieldset>
+          <fieldset id="availability">
+            <legend>4. Consultation availability (optional)</legend>
+            <p class="form-note">Suggest up to three times that work for you. I'll confirm a time by email. All times are in your device’s time zone (<span id="time-zone"></span>).</p>
+            <div id="time-options"></div>
+            <button type="button" id="add-time">+ Add another time</button>
           </fieldset>
           <button class="consultation-link" type="submit">Prepare inquiry email <span aria-hidden="true">↗</span></button>
           <p id="inquiry-status" role="status" class="form-note"></p>
