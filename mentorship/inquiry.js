@@ -2,8 +2,6 @@ const inquiryForm = document.getElementById('inquiry-form');
 
 const timeOptions = document.getElementById('time-options');
 const addTime = document.getElementById('add-time');
-const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-if (localZone) document.getElementById('local-zone').textContent = localZone.replace(/_/g, ' ') + ' time';
 const pacificClock = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric',
   year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
