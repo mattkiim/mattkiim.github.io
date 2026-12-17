@@ -20,6 +20,10 @@
     .mentorship-section h2 { margin-bottom: 12px; }
     .mentorship-section ul { padding-left: 20px; margin: 0 0 14px; }
     .mentorship-section li + li { margin-top: 5px; }
+    .mentorship-section summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 10px 0; }
+    .mentorship-section summary:hover { text-decoration: underline; }
+    .mentorship-section summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mentorship-section details p { margin: 0 0 10px 16px; }
     .consultation-link { padding: 10px 16px; background: #1265b5; color: white; border-radius: 3px; }
     .consultation-link:hover { background: #104f8b; }
     .inquiry-form { margin-top: 24px; }
@@ -85,8 +89,14 @@
           <li><a href="https://www.davidsongifted.org/gifted-programs/fellows-scholarship/">Davidson Fellows Scholarship</a></li>
           <li><a href="https://www.yau-science-awards.org/">S.-T. Yau High School Science Award</a> (North America)</li>
         </ul>
-        <p><strong>What are the chances of winning?</strong> These competitions are highly selective. In the <a href="https://www.societyforscience.org/regeneron-sts/2026-finalists/">2026 Regeneron STS</a>, 300 of 2,612 entrants earned Scholar recognition (11.5%) and 40 became finalists (1.5%).</p>
-        <p><strong>What do students gain even if they don't win an award?</strong> Students can write about a challenge they overcame in a college application essay, use their paper as a writing sample, and share their code or findings with potential research mentors. They can also build on unanswered questions for a future science fair project.</p>
+        <details>
+          <summary>What are the chances of winning?</summary>
+          <p>These competitions are highly selective. In the <a href="https://www.societyforscience.org/regeneron-sts/2026-finalists/">2026 Regeneron STS</a>, 300 of 2,612 entrants earned Scholar recognition (11.5%) and 40 became finalists (1.5%).</p>
+        </details>
+        <details>
+          <summary>What do students gain even if they don't win an award?</summary>
+          <p>Students can write about a challenge they overcame in a college application essay, use their paper as a writing sample, and share their code or findings with potential research mentors. They can also build on unanswered questions for a future science fair project.</p>
+        </details>
       </section>
       <section class="mentorship-section" aria-labelledby="prerequisites-title">
         <h2 id="prerequisites-title">Prerequisites</h2>
