@@ -21,9 +21,9 @@
     .mentorship-section h2 { margin-bottom: 12px; }
     .mentorship-section ul { padding-left: 20px; margin: 0 0 14px; }
     .mentorship-section li + li { margin-top: 5px; }
-    .mentorship-section details { border-block: 1px solid #e5e7eb; }
-    .mentorship-section details + details { border-top: 0; }
-    .mentorship-section summary {
+    .mentorship-page details { border-block: 1px solid #e5e7eb; }
+    .mentorship-page details + details { border-top: 0; }
+    .mentorship-page summary {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -35,8 +35,8 @@
       color: #7c3aed;
       font-weight: 700;
     }
-    .mentorship-section summary::-webkit-details-marker { display: none; }
-    .mentorship-section summary::after {
+    .mentorship-page summary::-webkit-details-marker { display: none; }
+    .mentorship-page summary::after {
       content: "";
       width: 7px;
       height: 7px;
@@ -46,10 +46,10 @@
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
-    .mentorship-section details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-    .mentorship-section summary:hover { background: #faf8ff; }
-    .mentorship-section summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-    .mentorship-section details p { margin: 0 24px 14px 4px; }
+    .mentorship-page details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+    .mentorship-page summary:hover { background: #faf8ff; }
+    .mentorship-page summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .mentorship-page details p { margin: 0 24px 14px 4px; }
     .duration { padding: 10px 14px; background: #f5f8fc; border-left: 3px solid var(--accent); }
     .consultation { padding-top: 24px; border-top: 1px solid #ddd; }
     .consultation-link { padding: 10px 16px; background: #1265b5; color: white; border-radius: 3px; }
@@ -102,7 +102,10 @@
         </nav>
         <p>Hi! I'm Matthew, a robotics researcher based in Irvine, CA. I recently graduated from UC San Diego with a degree in computer science. I’ve co-authored <a href="../#research">papers on how robots learn and act safely</a> at NeurIPS, ICLR, and CoRL, three leading conferences in AI and robotics.</p>
         <p>I'm opening <strong>2–3 spots</strong> for high school students interested in conducting <strong>original, high-quality research</strong> at the intersection of artificial intelligence and robotics.</p>
-        <p><strong>Why work with a mentor when you can ask AI?</strong> AI can suggest a starting point, but its first answer often follows a familiar approach. I help students look beyond it by asking questions like “What is everyone assuming here?” and “How could we test whether that assumption holds?”</p>
+        <details>
+          <summary>Why work with a mentor when you can ask AI?</summary>
+          <p>AI can suggest a starting point, but its first answer often follows a familiar approach. I help students look beyond it by asking questions like “What is everyone assuming here?” and “How could we test whether that assumption holds?”</p>
+        </details>
       </section>
       <section class="mentorship-section" aria-labelledby="learning-title">
         <h2 id="learning-title">What students will learn</h2>
