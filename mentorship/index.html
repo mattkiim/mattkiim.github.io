@@ -17,6 +17,14 @@
     .mentorship-header { padding-top: 36px; }
     .mentorship-header h1 { text-wrap: balance; }
     .mentorship-header .contact-links { margin-bottom: 24px; }
+    .mentor-intro { display: grid; grid-template-columns: 1fr 144px; gap: 24px; align-items: center; margin-bottom: 20px; }
+    .mentor-intro p:last-child { margin-bottom: 0; }
+    .mentor-photo { aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+    .mentor-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.45); transform-origin: 55% 51%; }
+    @media (max-width: 600px) {
+      .mentor-intro { grid-template-columns: 1fr; gap: 16px; }
+      .mentor-photo { grid-row: 1; width: 124px; justify-self: center; }
+    }
     .mentorship-section { margin-top: 30px; }
     .mentorship-section h2 { margin-bottom: 12px; }
     .mentorship-section ul { padding-left: 20px; margin: 0 0 14px; }
@@ -100,8 +108,15 @@
           <a href="https://scholar.google.com/citations?user=RYqSwQUAAAAJ&amp;hl=en">Google Scholar</a><span aria-hidden="true">/</span>
           <a href="#consultation-title">Contact me</a>
         </nav>
-        <p>Hi! I'm Matthew, a robotics researcher based in Irvine, CA. I recently graduated from UC San Diego with a degree in computer science. I’ve conducted research at CMU, Stanford, and UC San Diego, leading to <a href="../#research">publications</a> at leading conferences in AI and robotics.</p>
-        <p>I'm opening <strong>2–3 spots</strong> for high school students interested in conducting <strong>high-quality robotics AI research</strong> with the goal of competing in national and international research competitions.</p>
+        <div class="mentor-intro">
+          <div>
+            <p>Hi! I'm Matthew, a robotics researcher based in Irvine, CA. I recently graduated from UC San Diego with a degree in computer science. I’ve conducted research at CMU, Stanford, and UC San Diego, leading to <a href="../#research">publications</a> at leading conferences in AI and robotics.</p>
+            <p>I'm opening <strong>2–3 spots</strong> for high school students interested in conducting <strong>high-quality robotics AI research</strong> with the goal of competing in national and international research competitions.</p>
+          </div>
+          <div class="mentor-photo">
+            <img src="matthew.jpg" alt="Matthew Kim" width="2048" height="1536" />
+          </div>
+        </div>
         <details>
           <summary>Why work with a mentor when you can ask AI?</summary>
           <p>Language models are limited to reproducing patterns in existing research and restrict critical thinking. I will help students pursue original research ideas that build their intuition.</p>
