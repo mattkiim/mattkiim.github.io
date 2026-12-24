@@ -28,6 +28,7 @@
 .home-page .research-intro { max-width: none; margin: 14px 0 18px; }
 .home-page .publication { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; border: 0; }
 .home-page .publication-image { width: 160px; border-radius: 0; }
+.home-page .crop-cbvf { --crop-width: 328%; --crop-left: -226%; --crop-top: -36%; }
 .home-page .publication-highlighted { box-shadow: -10px 0 var(--highlight), 10px 0 var(--highlight); }
 .home-page .paper-highlight { border-radius: 0; padding: 1px 3px; }
 .home-page h3 { font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: normal; margin: 0 0 4px; }
