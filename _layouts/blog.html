@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Matthew Kim" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>{{ page.title | escape }} · Matthew Kim</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" />
+  <link rel="stylesheet" href="/stylesheet.css" />
+  <link rel="stylesheet" href="/homepage.css" />
+  <style>
+    .classic-home .blog { max-width: 680px; padding: 36px 20px 64px; }
+    .blog nav { text-align: center; margin-bottom: 26px; }
+    .blog h1 { text-wrap: balance; }
+    .blog ol.post-list { list-style: none; padding: 0; }
+    .post-list li { display: flex; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid #ddd; }
+    .post-list a { font-size: 16px; font-weight: 700; }
+    .blog time { color: #555; font-size: 13px; }
+    .blog article { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+    .blog pre { overflow-x: auto; }
+    .blog .date, .blog .empty { text-align: center; color: #555; margin-bottom: 28px; }
+  </style>
+</head>
+<body class="classic-home">
+  <main class="page home-page blog">
+    <nav><a href="/">Matthew Kim</a>{% if page.layout == 'blog-post' %} / <a href="/blog/">Blog posts</a>{% endif %}</nav>
+    <h1>{{ page.title | escape }}</h1>
+    {{ content }}
+  </main>
+</body>
+</html>
